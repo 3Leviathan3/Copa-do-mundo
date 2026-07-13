@@ -1,0 +1,99 @@
+header {
+
+    
+      background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6e 60%, #0d1b3e 100%);
+      border-bottom: 3px solid #f5c518;
+      padding: 30px 30px 32px;
+      text-align: center;
+      margin: 0% ;
+    }
+
+    header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 3vw, 5rem);
+      letter-spacing: 0.08em;
+      color: #f5c518;
+      text-shadow: 0 2px 18px rgba(245, 197, 24, 0.35);
+    }
+
+body{
+    background-image: url(https://a.espncdn.com/photo/2023/0314/r1144381_1295x729_16-9.jpg);
+    background-size: cover;
+    align-items: center;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    
+}
+
+
+.grupoA{background:#2196F3;}
+.grupoB{background:#F44336;}
+.grupoC{background:#4CAF50;}
+.grupoD{background:#9C27B0;}
+.grupoE{background:#FF9800;}
+.grupoF{background:#00BCD4;}
+.grupoG{background:#795548;}
+.grupoH{background:#E91E63;}
+.grupoI{background:#3F51B5;}
+.grupoJ{background:#8BC34A;}
+.grupoK{background:#FF5722;}
+.grupoL{background:#607D8B;}
+
+
+
+
+.marcador{
+    color:black;
+    background-color: white;
+    font-weight:bold;
+}
+.jornadaCelda{
+
+    background-color: white;
+    color: black;
+
+}
+.fechaCelda{
+    background:white;
+    color:black;
+    font-weight:bold;
+}
+
+.terminado{
+    background:red;
+    color:white;
+    font-weight:bold;
+}
+
+.noIniciado{
+    background:yellow;
+    color:black;
+    font-weight:bold;
+}
+
+/* estilos para la barra desplegable */
+
+details {
+        width: 780px;
+        margin: 0 auto;
+        text-align: center;
+        }
+
+        summary {
+        background: black;
+        color: white;
+        padding: 10px;
+        cursor: pointer;
+        list-style: none;
+        }
+
+
+
+        details p {
+        background: white;
+        margin: 0;
+        padding: 10px;
+        }
+
+ tbody tr:hover { background: #5a73a8; }

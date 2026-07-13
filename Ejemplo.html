@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los mejores Goles de cada Mundial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #071a11;
+    --bg-alt: #0c2818;
+    --card: #0f2c1d;
+    --card-border: rgba(70, 224, 122, 0.22);
+    --grass: #3ddc73;
+    --grass-deep: #1f8f4c;
+    --gold: #f4b400;
+    --gold-soft: rgba(244,180,0,0.35);
+    --chalk: #f4f2e8;
+    --muted: #a9d9bd;
+    --scarlet: #e4483a;
+    --line: rgba(244,242,232,0.12);
+    --shadow: 0 20px 45px rgba(0,0,0,0.45);
+  }
+ 
+  *{ box-sizing: border-box; }
+ 
+  html{ scroll-behavior: smooth; }
+ 
+  body{
+    margin: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(61,220,115,0.14), transparent 60%),
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 40px, transparent 40px, transparent 80px),
+      var(--bg);
+    color: var(--chalk);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+ 
+  a{ color: inherit; }
+ 
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 6.5rem 1.5rem 5.5rem;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+ 
+  .hero::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, var(--gold-soft), transparent 35%),
+      radial-gradient(circle at 82% 15%, rgba(61,220,115,0.28), transparent 40%);
+    filter: blur(10px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+ 
+  .hero-eyebrow{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--grass);
+    border: 1px solid var(--card-border);
+    background: rgba(61,220,115,0.06);
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    margin-bottom: 1.8rem;
+  }
+ 
+  .hero h1{
+    position: relative;
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 7.5vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    margin: 0 auto 1.4rem;
+    max-width: 16ch;
+    background: linear-gradient(180deg, var(--chalk) 45%, var(--grass) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 6px 0 rgba(0,0,0,0.25);
+  }
+ 
+  .hero p.sub{
+    position: relative;
+    max-width: 46ch;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+  }
+ 
+  .hero .scoreclock{
+    position: relative;
+    margin: 2.6rem auto 0;
+    display: inline-flex;
+    gap: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.85rem, 1.6vw, 1rem);
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+  .hero .scoreclock span.divider{ color: var(--muted); }
+ 
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 1.25rem 3rem;
+  }
+ 
+  .timeline::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(180deg, var(--line) 0 10px, transparent 10px 20px);
+  }
+ 
+  .match-card{
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 4.5rem;
+  }
+  .match-card.right{ justify-content: flex-end; }
+ 
+  .year-node{
+    position: absolute;
+    top: 0.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #123a24, #081d12 70%);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--bg), 0 0 18px var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .year-node span{
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+  }
+ 
+  .card-inner{
+    width: calc(50% - 3.2rem);
+    background: linear-gradient(160deg, var(--card), #0a2015 85%);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 1.9rem 1.9rem 2.1rem;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+ 
+  .match-card.left .card-inner{ margin-right: auto; }
+  .match-card.right .card-inner{ margin-left: auto; }
+ 
+  .card-inner::before{
+    content: "";
+    position: absolute;
+    top: 2.2rem;
+    width: 14px;
+    height: 14px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    transform: rotate(45deg);
+  }
+  .match-card.left .card-inner::before{ right: -8px; border-left: none; border-bottom: none; }
+  .match-card.right .card-inner::before{ left: -8px; border-right: none; border-top: none; }
+ 
+  .eyebrow{
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.7rem;
+    color: var(--grass);
+    margin: 0 0 0.6rem;
+  }
+ 
+  .card-inner h2{
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    margin: 0 0 0.8rem;
+    color: var(--chalk);
+    letter-spacing: 0.01em;
+  }
+ 
+  .history{
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 1.4rem;
+  }
+ 
+  .goles-label{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin: 0 0 0.8rem;
+  }
+  .ball-bullet{ font-size: 0.9rem; }
+ 
+  .jumbotron{
+    position: relative;
+    border-radius: 14px;
+    padding: 0.6rem;
+    background: #06130c;
+    border: 1px solid rgba(61,220,115,0.3);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.4), 0 0 24px rgba(61,220,115,0.08);
+    margin-bottom: 1.3rem;
+  }
+ 
+  .jumbotron-tag{
+    position: absolute;
+    top: -0.6rem;
+    left: 1rem;
+    background: var(--scarlet);
+    color: var(--chalk);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(228,72,58,0.4);
+  }
+ 
+  .jumbotron-screen{
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+  }
+  .jumbotron-screen iframe{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+ 
+  .scoreboard{
+    background: #06150d;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: 'Space Mono', monospace;
+  }
+ 
+  .score-line{
+    margin: 0;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    border-left: 4px solid transparent;
+  }
+  .score-line.champion{
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: rgba(244,180,0,0.06);
+  }
+  .score-line.runner{
+    color: var(--muted);
+    border-left-color: var(--card-border);
+  }
+ 
+  /* ---------- FOOTER ---------- */
+  .final-whistle{
+    text-align: center;
+    padding: 4rem 1.5rem 5rem;
+    border-top: 1px solid var(--line);
+  }
+  .final-whistle .ball{ font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .final-whistle h3{
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin: 0 0 0.6rem;
+    color: var(--grass);
+  }
+  .final-whistle p{ color: var(--muted); margin: 0; }
+ 
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .timeline::before{ left: 28px; }
+    .match-card, .match-card.right{ justify-content: flex-start; padding-left: 64px; }
+    .year-node{ left: 28px; width: 56px; height: 56px; }
+    .year-node span{ font-size: 0.75rem; }
+    .card-inner, .match-card.left .card-inner, .match-card.right .card-inner{ width: 100%; margin: 0; }
+    .card-inner::before{ display: none; }
+  }
+ 
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+ 
+  <header class="hero">
+    <span class="hero-eyebrow">&#9917; Historia &amp; Goles &middot; 1930 &ndash; 2022</span>
+    <h1>Los mejores goles de los mundiales</h1>
+    <p class="sub">Un recorrido cronol&oacute;gico por cada Copa del Mundo: su historia, su campe&oacute;n y los goles que quedaron en la memoria.</p>
+    <div class="scoreclock">
+      <span>URUGUAY 1930</span>
+      <span class="divider">&rarr;</span>
+      <span>QATAR 2022</span>
+    </div>
+  </header>
+ 
+  <main class="timeline">
+ 
+      <article class="match-card left" style="--i:0">
+        <div class="year-node" aria-hidden="true"><span>2022</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 22</p>
+          <h2>Mundial de Qatar 2022</h2>
+          <p class="history">La Copa Mundial de la FIFA Catar 2022 fue la 22.ª edición del torneo masculino, celebrada del 20 de noviembre al 18 de diciembre de 2022. Fue la primera Copa del Mundo realizada en Oriente Medio y el mundo árabe, y la primera en jugarse a finales de año para evitar las temperaturas extremas del verano catarí.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del mundial 2022</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/-bS2RhP0w7k?si=FvZ-Bjum8YUxKT5H" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Argentina</p>
+            <p class="score-line runner">Lo gano ante francia</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:1">
+        <div class="year-node" aria-hidden="true"><span>2018</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 21</p>
+          <h2>Mundial de Rusia 2018</h2>
+          <p class="history">El Mundial de Rusia 2018 fue la vigesimoprimera edición de la Copa Mundial de Fútbol de la FIFA, celebrada entre el 14 de junio y el 15 de julio de 2018. Francia se coronó campeona por segunda vez en su historia tras vencer a Croacia en la final.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del mundial 2018</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/Z1hH0PvK-vk?si=roNPq0q2zmRhKBYp" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Francia</p>
+            <p class="score-line runner">Se lo gano a Croacia</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:2">
+        <div class="year-node" aria-hidden="true"><span>2014</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 20</p>
+          <h2>Mundial de Brasil 2014</h2>
+          <p class="history">La Copa Mundial de la FIFA Brasil 2014 fue la vigésima edición del torneo, celebrado del 12 de junio al 13 de julio de 2014. Alemania se coronó campeona tras derrotar a Argentina 1-0 en la final disputada en el icónico Estadio Maracaná de Río de Janeiro.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial 2014</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/AhTJdMeJYCs?si=Oh9TxeOZiwy8OKcn" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Alemania</p>
+            <p class="score-line runner">Se lo gano a Argentina</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:3">
+        <div class="year-node" aria-hidden="true"><span>2010</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 19</p>
+          <h2>Mundial de Sudafrica 2010</h2>
+          <p class="history">El Mundial de Sudáfrica 2010 fue la XIX edición de la Copa Mundial de Fútbol, célebre por ser la primera vez que el torneo se celebró en el continente africano. Se disputó del 11 de junio al 11 de julio de 2010, culminando con la histórica coronación de España como campeona del mundo.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial 2010</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/guO_kZ3K54k?si=XcR7KgPUl-rB5Cvn" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue España</p>
+            <p class="score-line runner">Se lo gano a Paisea bajos</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:4">
+        <div class="year-node" aria-hidden="true"><span>2006</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 18</p>
+          <h2>Mundial de Alemania 2006</h2>
+          <p class="history">La Copa Mundial de Fútbol de 2006 celebrada en Alemania fue la decimoctava edición del torneo y coronó a Italia como tetracampeona Copa Mundial de Fútbol Alemania 2006 - EcuRed. El evento, realizado entre el 9 de junio y el 9 de julio, pasó a la historia por su magnífica organización, sus celebraciones masivas en los estadios y su emotivo desenlace</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/YlSU55489Yc?si=7x46Y3Imo8CQHF8C" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Italia</p>
+            <p class="score-line runner">Se lo gano a España</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:5">
+        <div class="year-node" aria-hidden="true"><span>2002</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 17</p>
+          <h2>Mundial de Corea y Japon 2002</h2>
+          <p class="history">La Copa Mundial de la FIFA Corea/Japón 2002 fue la decimoséptima edición del torneo y se celebró del 31 de mayo al 30 de junio. Pasó a la historia por ser el primer mundial organizado conjuntamente por dos países y el primero en realizarse en el continente asiático.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/8uDPMZ1yFkA?si=KVJ-Ipm_j3QGkVZs" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Brasil</p>
+            <p class="score-line runner">Se lo gano a Alemania</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:6">
+        <div class="year-node" aria-hidden="true"><span>1998</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 16</p>
+          <h2>Mundial de Francia 1998</h2>
+          <p class="history">La Copa Mundial de la FIFA de 1998 se celebró en Francia del 10 de junio al 12 de julio. Fue un torneo histórico donde el país anfitrión se coronó campeón por primera vez tras derrotar a Brasil por 3-0 en la gran final. Esta edición marcó un hito al expandir el torneo de 24 a 32 selecciones nacionales</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui esetan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/zzb1F0A3-h4?si=rq4hrUc1WQit-CAH" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Francia</p>
+            <p class="score-line runner">Se lo gano a Brasil</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:7">
+        <div class="year-node" aria-hidden="true"><span>1994</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 15</p>
+          <h2>Mundial de Estados Unidos 1994</h2>
+          <p class="history">La Copa Mundial de la FIFA Estados Unidos 1994, celebrada del 17 de junio al 17 de julio, fue la decimoquinta edición del torneo. Marcó un hito histórico al llevar el evento a un país sin tradición futbolística, logrando cifras de asistencia récord y coronando a Brasil como el primer tetracampeón de la historia.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aquie estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/gnhYEYKhMJw?si=fT5Jp4IyouJYMma_" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Brasil</p>
+            <p class="score-line runner">Se lo gano a Italia</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:8">
+        <div class="year-node" aria-hidden="true"><span>1990</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 14</p>
+          <h2>Mundial de Italia 1990</h2>
+          <p class="history">La Copa Mundial de la FIFA Italia 1990 fue la decimocuarta edición del torneo, celebrada entre el 8 de junio y el 8 de julio. Es recordada por su aura nostálgica y su memorable canción "Un'estate italiana", aunque también destacó por un estilo de juego ultradefensivo, el promedio más bajo de goles en la historia y la coronación de Alemania Federa</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Munfial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/CnPP8F6Nh9Q?si=_O62luFD1_2xvKXf" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Alemania</p>
+            <p class="score-line runner">Se lo gano a Argentina</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:9">
+        <div class="year-node" aria-hidden="true"><span>1986</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 13</p>
+          <h2>Mundial de Mexico de 1986</h2>
+          <p class="history">La Copa Mundial de la FIFA México 1986 fue la decimotercera edición del campeonato masculino de fútbol y es ampliamente recordada como el torneo consagratorio de Diego Armando Maradona y su épica coronación con Argentina</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Munfial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/qryz234I9FU?si=OmvIq9VVqWue1bFQ" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Argentina</p>
+            <p class="score-line runner">Se lo gano a Alemania</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:10">
+        <div class="year-node" aria-hidden="true"><span>1982</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 12</p>
+          <h2>Mundial de España 1982</h2>
+          <p class="history">La Copa Mundial de la FIFA España 1982 fue la duodécima edición del torneo, celebrada del 13 de junio al 11 de julio de 1982. Marcó un hito histórico al ser el primer mundial con 24 selecciones participantes y el debut de Diego Armando Maradona. Italia se coronó campeona al derrotar 3-1 a Alemania Federal en la final disputada en el estadio Santiago Bernabéu</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/rRBfS5ne_7o?si=oXffNrhn9q7ByAC7" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Italia</p>
+            <p class="score-line runner">Se lo gano a Alemania</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:11">
+        <div class="year-node" aria-hidden="true"><span>1978</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 11</p>
+          <h2>Mundial de Argentina 1978</h2>
+          <p class="history">La Copa Mundial de Fútbol de 1978, celebrada en Argentina del 1 al 25 de junio de, fue la undécima edición del torneo y coronó a la Selección Argentina como campeona del mundo por primera vez. El evento estuvo profundamente marcado tanto por el éxito deportivo como por el oscuro contexto de la dictadura militar gobernante.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/2HCGskXb9ac?si=BmeoGjut_JOaHvse" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Argentina</p>
+            <p class="score-line runner">Se lo gano a Paises Bajos</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:12">
+        <div class="year-node" aria-hidden="true"><span>1974</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 10</p>
+          <h2>Mundial de Alemania 1974</h2>
+          <p class="history">La Copa Mundial de la FIFA de 1974, celebrada en Alemania Federal, fue un torneo histórico que coronó a la selección anfitriona liderada por Franz Beckenbauer. El evento es recordado por el debut del trofeo actual de la Copa del Mundo y por el deslumbrante juego de los Países Bajos, conocidos como la "Naranja Mecánica"</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/7ySk4KZHEnY?si=lNP6iYyxcG8F6MYH" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Alemania</p>
+            <p class="score-line runner">Se lo gano a Paises Bajos</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:13">
+        <div class="year-node" aria-hidden="true"><span>1970</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 9</p>
+          <h2>Mundial de Mexico 1970</h2>
+          <p class="history">La Copa Mundial de la FIFA México 1970 fue la novena edición del campeonato y se celebró entre el 31 de mayo y el 21 de junio. Marcó un hito en la historia del fútbol al ser el primer torneo transmitido por televisión a color a nivel global y el primero en incorporar tarjetas y sustituciones</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/FWMJNDiAOP0?si=9_bQXQ5AcLCvRzue" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Brasil</p>
+            <p class="score-line runner">Se lo gano a Italia</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:14">
+        <div class="year-node" aria-hidden="true"><span>1966</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 8</p>
+          <h2>Mundial de Inglaterra 1966</h2>
+          <p class="history">La Copa Mundial de la FIFA Inglaterra 1966 fue la octava edición del torneo y coronó por primera y única vez a Inglaterra como campeón, al vencer a Alemania Federal por 4-2 en la prórroga</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/dpucGU-0_p8?si=vqfP7tOa8ayrkjZR" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Inglaterra</p>
+            <p class="score-line runner">Se lo gano a Alemania</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:15">
+        <div class="year-node" aria-hidden="true"><span>1962</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 7</p>
+          <h2>Mundial de Chile 1962</h2>
+          <p class="history">La Copa Mundial de Fútbol de 1962, celebrada en Chile del 30 de mayo al 17 de junio, es recordada como una de las ediciones más ásperas y memorables del torneo. Brasil se coronó campeón por segunda vez consecutiva al derrotar 3-1 a Checoslovaquia, mientras que el anfitrión Chile logró un histórico tercer lugar.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/-gmC49GRIbY?si=3UCT7my5vGA8rgSI" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Brasil</p>
+            <p class="score-line runner">Se lo gano a Checoslovaquia</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:16">
+        <div class="year-node" aria-hidden="true"><span>1958</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 6</p>
+          <h2>Mundial de Suecia 1958</h2>
+          <p class="history">La Copa Mundial de Fútbol de 1958, celebrada en Suecia, es uno de los torneos más legendarios de la historia del deporte. Marcó el primer título mundial de la selección de Brasil y el surgimiento del joven Pelé, quien con apenas 17 años maravilló al mundo con su talento</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/CYUVHfyfmS8?si=-FyhOKX5N9Bdgd0H" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El gnador de este fue Brasil</p>
+            <p class="score-line runner">Se lo gano a Suecia</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:17">
+        <div class="year-node" aria-hidden="true"><span>1954</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 5</p>
+          <h2>Mundial de Suiza 1954</h2>
+          <p class="history">La Copa Mundial de Fútbol de 1954, celebrada en Suiza del 16 de junio al 4 de julio, fue la quinta edición del torneo y pasó a la historia por ser la más goleadora, por suponer el nacimiento del "Milagro de Berna" y por ser el primer evento deportivo transmitido por televisión.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/ZbecJDuDvK8?si=l-OgQavWCEq17hT1" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Alemania</p>
+            <p class="score-line runner">Se lo gano a Hungria</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:18">
+        <div class="year-node" aria-hidden="true"><span>1950</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 4</p>
+          <h2>Mundial de Brasil 1950</h2>
+          <p class="history">La Copa Mundial de la FIFA Brasil 1950 fue la cuarta edición del campeonato y marcó el esperado regreso del torneo tras 12 años de suspensión por la Segunda Guerra Mundial. Este evento histórico es mundialmente famoso por el "Maracanazo", donde la selección de Uruguay se coronó campeona al derrotar al anfitrión, Brasil, en el partido decisivo</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/A9edkdtWS5E?si=tdbImC2lIHdGR740" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Uruguay</p>
+            <p class="score-line runner">Se lo gano a Brasil</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:19">
+        <div class="year-node" aria-hidden="true"><span>1938</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 3</p>
+          <h2>Mundial de Francia 1938</h2>
+          <p class="history">La Copa Mundial de la FIFA Francia 1938 fue la tercera edición del torneo y la última celebrada antes del estallido de la Segunda Guerra Mundial. Italia defendió su título y se coronó campeona al derrotar a Hungría, convirtiéndose en el primer bicampeón mundial.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/UmncZPHNBWw?si=9psiZeC6BPNrAnnF" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Italia</p>
+            <p class="score-line runner">Se lo gano a Hungria</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card left" style="--i:20">
+        <div class="year-node" aria-hidden="true"><span>1934</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 2</p>
+          <h2>Mundial de Itaia 1934</h2>
+          <p class="history">La Copa Mundial de la FIFA Italia 1934 fue la segunda edición del campeonato mundial de fútbol, celebrada en Italia del 27 de mayo al 10 de junio de 1934. Italia se coronó campeona tras vencer a Checoslovaquia en la final, consolidando el primer título europeo en la historia del torneo.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> Aqui estan los mejores Goles del Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/UIW3_rLnrb4?si=_7l2SWjPunX3BVuf" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Italia</p>
+            <p class="score-line runner">Se lo gano a Checoslovaquia</p>
+          </div>
+        </div>
+      </article>
+ 
+ 
+      <article class="match-card right" style="--i:21">
+        <div class="year-node" aria-hidden="true"><span>1930</span></div>
+        <div class="card-inner">
+          <p class="eyebrow">Mundial &middot; Edici&oacute;n 1</p>
+          <h2>Mundial de Uruguay 1930</h2>
+          <p class="history">La Copa Mundial de Fútbol de 1930 fue la primera edición del campeonato mundial organizado por la FIFA. Se celebró en Uruguay entre el 13 y el 30 de julio de 1930. El anfitrión se coronó campeón tras vencer a Argentina en la final con un marcador de 4-2.</p>
+ 
+          <p class="goles-label"><span class="ball-bullet">&#9917;</span> De este mundial no hubo reguistro claro de los Goles, pero acá te dejo la historia de ese Mundial</p>
+ 
+          <div class="jumbotron">
+            <span class="jumbotron-tag">GOLES</span>
+            <div class="jumbotron-screen">
+              <iframe src="https://www.youtube.com/embed/R786spGnzIE?si=8yVZY_lek8vV4TUN" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+ 
+          <div class="scoreboard">
+            <p class="score-line champion">El ganador de este fue Uruguay</p>
+            <p class="score-line runner">Se lo gano a Argentina</p>
+          </div>
+        </div>
+      </article>
+ 
+  </main>
+ 
+  <footer class="final-whistle">
+    <span class="ball" aria-hidden="true">&#9917;</span>
+    <h3>Fin del recorrido</h3>
+    <p>Desde Uruguay 1930 hasta Qatar 2022: casi un siglo de mundiales, campeones y goles inolvidables.</p>
+  </footer>
+ 
+</body>
+</html>

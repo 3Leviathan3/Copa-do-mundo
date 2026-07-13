@@ -1,0 +1,84 @@
+*{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+
+}
+
+/*Atributos article*/
+
+.contenedor-global-atributos{
+      background-image: url(https://a.espncdn.com/photo/2023/0314/r1144381_1295x729_16-9.jpg); 
+      background-attachment:fixed;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      color: white;
+      text-align: center;
+      width: 100%;
+      
+}
+
+.contenedor-video{
+width: 50%;
+text-align: center;
+
+   
+}
+
+.parte-informariva{
+    width: 50%;
+    height: 30%;
+   
+   
+   
+   
+}
+
+.contenedor-formato-tablas{
+white-space: pre-line;
+width: 100%;
+
+
+}
+
+.contenedor-divisor{
+    display: flex;
+   justify-content: space-around;
+    background-color:rgba(76, 81, 62, 0.5) ;
+   margin-top: 30px ;
+}
+
+.menu-entre-pantallas{
+    background-color: rgb(20, 211, 249);  
+    border-color: black; 
+    margin: 0px ; 
+    width: 100%;
+    border-radius: 20px;
+}
+
+/*titulo atributos*/
+
+ header {
+      background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6e 60%, #0d1b3e 100%);
+      border-bottom: 3px solid #f5c518;
+      padding: 40px 20px 32px;
+      text-align: center;
+      width: 100%;
+    }
+
+ header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 0.08em;
+      color: #f5c518;
+      text-shadow: 0 2px 18px rgba(245, 197, 24, 0.35);
+    }
+
+ header p {
+      margin-top: 6px;
+      color: #8899bb;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
